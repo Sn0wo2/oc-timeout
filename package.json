@@ -1,12 +1,12 @@
 {
-  "name": "oc-question-timeout",
+  "name": "oc-timeout",
   "version": "0.0.1",
-  "description": "Automatically answer OpenCode TUI question prompts with their first option after a timeout",
+  "description": "Automatically answer OpenCode TUI question and permission prompts after a timeout",
   "type": "module",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Sn0wo2/oc-question-timeout.git"
+    "url": "git+https://github.com/Sn0wo2/oc-timeout.git"
   },
   "author": "Me0wo",
   "keywords": [
@@ -27,22 +27,26 @@
   },
   "scripts": {
     "check": "tsc --noEmit",
-    "lint": "biome check --error-on-warnings .",
-    "lint:fix": "biome check --write --error-on-warnings .",
+    "lint": "oxlint --type-aware --deny-warnings && oxfmt --check",
+    "lint:fix": "oxlint --type-aware --fix --deny-warnings && oxfmt --write",
     "security": "bun audit --registry=https://registry.npmjs.org",
     "ci": "bun run lint && bun run check && bun run security"
   },
   "dependencies": {
-    "@opencode/plugin": "2.2.5",
+    "@opencode/plugin": "2.5.1",
     "solid-js": ">=1.9.0"
   },
   "overrides": {
-    "glob": "14.0.3",
-    "minimatch": "11.0.4"
+    "glob": "14.0.7",
+    "minimatch": "11.0.13",
+    "tar": "8.1.8",
+    "ws": "8.23.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.6",
     "@types/bun": "^1.4.4",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000"
   }
 }

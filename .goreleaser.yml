@@ -1,5 +1,5 @@
 version: 2
-project_name: oc-question-timeout
+project_name: oc-timeout
 
 builds:
   - id: app
